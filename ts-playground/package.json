@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "keywords": [],
   "author": "",
@@ -12,14 +14,17 @@
   "type": "commonjs",
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "fs": "^0.0.1-security"
   },
   "allowScripts": {
     "fs@0.0.1-security": true,
-    "@types/node@26.6.11": true
+    "@types/node@26.6.11": true,
+    "vitest@5.1.2": true
   }
 }
