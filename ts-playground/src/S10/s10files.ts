@@ -10,3 +10,8 @@ export function writeSummary(path: string, summary: object): void {
   mkdirSync('out', { recursive: true });
   writeFileSync(path, JSON.stringify(summary, null, 2));
 }
+
+export function printReport(path: string, summary: object): void {
+  mkdirSync('out', { recursive: true });
+  writeFileSync(path, JSON.stringify(summary, null, 2));
+}
