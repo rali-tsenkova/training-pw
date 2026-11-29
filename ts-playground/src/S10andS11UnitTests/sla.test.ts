@@ -53,6 +53,6 @@ describe('sla tests', () => {
         };
 
         // Act, Assert
-        expect(() => { toRequest(request) }).toThrow('Priority not in range 1-5q');
+        expect(() => { toRequest(request) }).toThrow('Priority not in range 1-5.');
     });
 });

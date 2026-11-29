@@ -9,7 +9,7 @@ export function slaHours(priority: number): number {
     if (priority === 1) {
         return 4;
     }
-    return priority <= 2 ? 24 : 72;
+    return priority <= 3 ? 24 : 72;
 }
 
 // create small, pure, typed function for overdue check
