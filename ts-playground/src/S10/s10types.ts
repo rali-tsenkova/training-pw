@@ -6,6 +6,7 @@ export type ServiceRequest = {
   priority: number;
   status: Status; 
   hoursOpen: number;
+  category: string;
 };
 
 export type ServiceRequestReportLine = {
@@ -13,3 +14,9 @@ export type ServiceRequestReportLine = {
   isOverdue: boolean;
   request: ServiceRequest;
 }
+
+export type CategoryStats = {
+  category: string;
+  count: number;
+  avgHoursOpen: number;
+};
