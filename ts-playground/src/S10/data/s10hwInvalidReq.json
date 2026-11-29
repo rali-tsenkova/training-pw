@@ -1,0 +1,8 @@
+[
+  { "id": 201, "title": "Invalid Prio = 0", "category": "Lighting", "priority": 0, "status": "Submitted", "hoursOpen": 30 },
+  { "id": 202, "title": "Pothole in front of the kindergarden", "category": "Roads", "priority": 1, "status": "In Review", "hoursOpen": 9 },
+  { "id": 203, "title": "Invalid prio > 5", "category": "Waste", "priority": 10, "status": "Submitted", "hoursOpen": 12 },
+  { "id": 204, "title": "Invalid status", "category": "Waste", "priority": 3, "status": "Test", "hoursOpen": 10 },
+  { "id": 205, "title": "ABC", "category": "Waste", "priority": 4, "status": "Submitted", "hoursOpen": 12 },
+  { "id": aa, "title": "Invalid ID", "category": "Waste", "priority": 4, "status": "Submitted", "hoursOpen": 22 }
+]
