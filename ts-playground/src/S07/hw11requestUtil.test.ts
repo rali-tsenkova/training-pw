@@ -28,7 +28,8 @@ describe('request utils tests', () => {
         { priority: 4, expected: 72 },
         { priority: 5, expected: 72 },
     ])('returns $expected hours for priority $priority', ({ priority, expected }) => {
-        expect(slaHours(priority)).toBe(expected);
+        const result = slaHours(priority);
+        expect(result).toBe(expected);
     });
 
     test.each([
@@ -38,7 +39,8 @@ describe('request utils tests', () => {
         ['A'.repeat(100), true],
         ['A'.repeat(101), false],
     ])('isTitleValid returns $expected for title $title', (title, expected) => {
-        expect(isTitleValid(title)).toBe(expected);
+        const result = isTitleValid(title);
+        expect(result).toBe(expected);
     });
 
     test.each([
@@ -51,6 +53,7 @@ describe('request utils tests', () => {
         ['street', false],
         ['', false],
     ])('isValidCategory returns $expected for category "$category"', (category, expected) => {
-        expect(isValidCategory(category, allowedCategories)).toBe(expected);
+        const result = isValidCategory(category, allowedCategories);
+        expect(result).toBe(expected);
     });
 });
