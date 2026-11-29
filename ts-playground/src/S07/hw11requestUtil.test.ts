@@ -2,12 +2,15 @@ import { describe, test, expect } from 'vitest';
 import { idFormat, slaHours, isOverdue, isTitleValid, isValidCategory, summaryPrint } from './hw07-request-utils';
 import { allowedCategories } from './hw07-main';
 
-describe('request utils tests', () => {
+describe('isFormat tests', () => {
 
     test('idFormat returns formated request ID', () => {
         const testId: number = 1;
         expect(idFormat(testId)).toEqual(`REQ-${testId}`);
     });
+});
+
+describe('slaHours tests', () => {
 
     test('slaHours returns 4 hours for priority 1', () => {
         expect(slaHours(1)).toBe(4);
@@ -31,6 +34,9 @@ describe('request utils tests', () => {
         const result = slaHours(priority);
         expect(result).toBe(expected);
     });
+});
+
+describe("title validation tests", () => {
 
     test.each([
         ['abcde', true],
@@ -42,6 +48,9 @@ describe('request utils tests', () => {
         const result = isTitleValid(title);
         expect(result).toBe(expected);
     });
+});
+
+describe("category validation tests", () => {
 
     test.each([
         ['Roads', true],
