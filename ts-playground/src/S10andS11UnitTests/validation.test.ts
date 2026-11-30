@@ -41,7 +41,7 @@ describe('id validation test', () => {
 
 describe('title validation test', () => {
     test('accept valid title', () => {
-        expect(() => toRequest({ ...validRequest, title: "5symb" })).toThrow('At least 5 characters');
+        expect(() => toRequest({ ...validRequest, title: "5symb" })).not.toThrow('At least 5 characters');
     });
 
     test('throws when title is missing', () => {
