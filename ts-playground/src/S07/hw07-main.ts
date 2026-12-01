@@ -12,7 +12,7 @@ const requests = [
     { id: 8, title: "Install new slides in the playground", category: "Parks", priority: 2, createdHour: 18 }
 ];
 
-const allowedCategories = ["Roads", "Lighting", "Parks", "Cleanup", "Trees"];
+export const allowedCategories = ["Roads", "Lighting", "Parks", "Cleanup", "Trees"];
 var currentHour = 24;
 
 console.log("Summary of Requests:");
