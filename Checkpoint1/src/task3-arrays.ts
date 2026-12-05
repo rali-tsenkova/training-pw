@@ -8,7 +8,7 @@ import type { RequestStatus, ServiceRequest } from './types';
  * Hint: requests.filter((r) => ...)
  */
 export function openRequests(requests: ServiceRequest[]): ServiceRequest[] {
-  throw new Error('TODO: implement openRequests');
+  return requests.filter((r) => r.status !== "Resolved");
 }
 
 /**
@@ -16,7 +16,7 @@ export function openRequests(requests: ServiceRequest[]): ServiceRequest[] {
  * Hint: requests.map((r) => ...)
  */
 export function titles(requests: ServiceRequest[]): string[] {
-  throw new Error('TODO: implement titles');
+  return requests.map((r) => r.title);
 }
 
 /**
@@ -28,5 +28,10 @@ export function titles(requests: ServiceRequest[]): string[] {
  *       then loop with  for (const r of requests) { counts[r.status]++; }
  */
 export function countByStatus(requests: ServiceRequest[]): Record<RequestStatus, number> {
-  throw new Error('TODO: implement countByStatus');
+  const counts = { Submitted: 0, InProgress: 0, Resolved: 0 };
+  for (const r of requests) { 
+    counts[r.status]++; 
+  };
+
+  return counts;
 }
