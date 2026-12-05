@@ -25,9 +25,23 @@ describe('isValidTitle', () => {
     expect(result).toBe(true);
   });
 
-  test.todo('returns false for a title with 4 characters');
-  test.todo('returns true for a title with 5 characters');
-  test.todo('returns true for a title with 100 characters');
-  test.todo('returns false for a title with 101 characters');
-  test.todo('ignores spaces around the title');
+  test.each([
+    [false, 4],
+    [true, 5],
+    [true, 100],
+    [false, 101]
+  ])('returns %s for a title with %i characters', (expected, char) => {
+    const title = "a".repeat(char);
+    const result = isValidTitle(title)
+    expect(result).toBe(expected);
+  });
+
+  test.each([
+    [false, 3],
+    [true, 5],
+  ])('ignores spaces and returns %s for a title with %i characters', (expected, char) => {
+    const chars = "a".repeat(char);
+    const title = `  ${chars}  `;
+    expect(isValidTitle(title)).toBe(expected);
+  });
 });
