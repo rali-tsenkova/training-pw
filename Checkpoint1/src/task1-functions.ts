@@ -29,9 +29,5 @@ export function slaHours(priority: number): number {
     throw new Error('Priority must be 1-5'); 
   }
 
-  if (priority === 1) {
-    return 4;
-  }
-  
-  return priority <= 3 ? 24 : 72;
+  return priority === 1 ? 4 : priority <= 3 ? 24 : 72;
 }

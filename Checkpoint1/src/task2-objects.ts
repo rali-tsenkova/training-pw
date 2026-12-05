@@ -13,7 +13,7 @@ import { slaHours } from './task1-functions';
  *            any request with status 'Resolved'            -> false
  */
 export function isOverdue(request: ServiceRequest): boolean {
-  throw new Error('TODO: implement isOverdue');
+  return request.status !== "Resolved" && request.hoursOpen > slaHours(request.priority);
 }
 
 /**
@@ -24,5 +24,5 @@ export function isOverdue(request: ServiceRequest): boolean {
  *   return { ...request, assignee: assignee, status: 'InProgress' };
  */
 export function assign(request: ServiceRequest, assignee: string): ServiceRequest {
-  throw new Error('TODO: implement assign');
+  return { ...request, assignee: assignee, status: 'InProgress' };
 }
