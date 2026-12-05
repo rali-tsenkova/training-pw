@@ -12,7 +12,8 @@ import { fetchRequest } from './fake-api';
  *       Do not forget the await!
  */
 export async function loadTitle(id: number): Promise<string> {
-  throw new Error('TODO: implement loadTitle');
+  const request = await fetchRequest(id);
+  return request.title;
 }
 
 /**
@@ -23,7 +24,11 @@ export async function loadTitle(id: number): Promise<string> {
  * Hint: try { return await fetchRequest(id); } catch { return null; }
  */
 export async function tryLoad(id: number): Promise<ServiceRequest | null> {
-  throw new Error('TODO: implement tryLoad');
+  try {
+    return await fetchRequest(id);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -35,5 +40,15 @@ export async function tryLoad(id: number): Promise<ServiceRequest | null> {
  *       (NOT forEach: forEach does not wait). You can reuse tryLoad.
  */
 export async function loadMany(ids: number[]): Promise<ServiceRequest[]> {
-  throw new Error('TODO: implement loadMany');
+  const requests: ServiceRequest[] = [];
+
+  for (const id of ids) {
+    const request = await tryLoad(id);
+
+    if (request !== null) {
+      requests.push(request);
+    }
+  }
+
+  return requests;;
 }
