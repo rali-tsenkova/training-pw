@@ -2,9 +2,13 @@ import { test, expect, Locator } from '@playwright/test';
 
 test.describe('Login tests', () => {
   let emailInput: Locator;
+  let passwordInput: Locator;
+  let submitBtn: Locator
 
   test.beforeEach(async ({ page }) => {
     emailInput = page.getByTestId('cs-login-email').getByRole('textbox');
+    passwordInput = page.getByTestId('cs-login-password').getByRole('textbox');
+    submitBtn = page.getByTestId('cs-login-submit');
   });
 
   // Open the app and check title
@@ -28,16 +32,16 @@ test.describe('Login tests', () => {
 
     // Expect all login elements are visible.
     await expect(emailInput).toBeVisible();
-    await expect(page.getByTestId('cs-login-password')).toBeVisible();
-    await expect(page.getByTestId('cs-login-submit')).toBeVisible();
+    await expect(passwordInput).toBeVisible();
+    await expect(submitBtn).toBeVisible();
   });
 
   test('login submit is accepted with valid user', async ({ page }) => {
     await page.goto('/login');
 
     await emailInput.fill('john@example.com');
-    await page.getByTestId('cs-login-password').getByRole('textbox').fill('password123');
-    await page.getByTestId('cs-login-submit').click();
+    await passwordInput.fill('password123');
+    await submitBtn.click();
 
     // Expect user is redirected to the dashboard.
     await expect(page).toHaveURL('/dashboard');
@@ -48,8 +52,8 @@ test.describe('Login tests', () => {
 
     // Enter email and password and click the login button
     await emailInput.fill('john@example.com');
-    await page.locator('input[type="password"]').fill('password123');
-    await page.locator('button[type="submit"]').click();
+    await passwordInput.fill('password123');
+    await submitBtn.click();
 
     // Click on the user icon to open the user menu
     await page.locator('[data-testid="cs-user-menu-button"]').click();
