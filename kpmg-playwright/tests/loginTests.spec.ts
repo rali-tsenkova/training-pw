@@ -11,6 +11,10 @@ test.describe('Login tests', () => {
     submitBtn = page.getByTestId('cs-login-submit');
   });
 
+  test.afterEach(async ({ page }) => {
+    await page.close();
+  });
+
   // Open the app and check title
   test('has title', async ({ page }) => {
     await page.goto('/login');
@@ -60,6 +64,15 @@ test.describe('Login tests', () => {
 
     // Expects logged-in user to be Citizen.
     await expect(page.locator('ul[role="menu"]>li[tabindex="-1"]>div>div>span')).toHaveText('CITIZEN');
-    await page.close();
+  });
+
+  test('invalid login shows an error', async ({ page }) => {
+    await page.goto('/login');
+
+    // Login with empty email and password
+    await submitBtn.click();
+
+    // Expect an error is displayed
+    await expect(emailInput).toHaveJSProperty('validationMessage', 'Please fill out this field.');
   });
 });
