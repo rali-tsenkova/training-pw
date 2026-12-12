@@ -13,7 +13,7 @@ test.describe('Dashboard tests', () => {
         await page.close();
     });
 
-    test('filter by category shows only filtered requests', async ({ page }) => {
+    test('filter by Category shows only filtered requests', async ({ page }) => {
 
         // Click on the tripple dots after Category to open the filter
         const allRequestsList = page.getByTestId('cs-all-requests-grid');
@@ -30,7 +30,7 @@ test.describe('Dashboard tests', () => {
         await page.getByRole('textbox', { name: 'Value' }).press('Enter');
         await page.getByRole('button', { name: 'Show Filters' }).click();
 
-        // Check all displayed requests havе category waste
+        // Check all displayed requests have category waste
         const categories = await page
             .locator('[data-field="category"]')
             .allTextContents();
@@ -40,6 +40,34 @@ test.describe('Dashboard tests', () => {
         for (let i=1; i<categories.length; i++) {
             expect(categories[i]?.trim()).toBe('Waste Management');
         }
+    });
 
+    test('filter by Status shows only filtered requests', async ({ page }) => {
+
+        // Click on the tripple dots after Status to open the filter
+        const allRequestsList = page.getByTestId('cs-all-requests-grid');
+        const statusCell = allRequestsList.getByLabel('Status');
+        const trippleDotsBtn = statusCell.getByTestId('TripleDotsVerticalIcon');
+        await statusCell.hover();
+        await expect(trippleDotsBtn).toBeVisible();
+        await trippleDotsBtn.click();
+
+        // Select filter options - filter by status containing "Resolved"
+        await page.getByRole('menuitem', { name: 'Filter' }).click();
+        await page.getByRole('textbox', { name: 'Value' }).click();
+        await page.getByRole('textbox', { name: 'Value' }).fill('Resolved');
+        await page.getByRole('textbox', { name: 'Value' }).press('Enter');
+        await page.getByRole('button', { name: 'Show Filters' }).click();
+
+        // Check all displayed requests have status Resolved
+        const statuses = await page
+            .locator('[data-field="status"]')
+            .allTextContents();
+
+        expect(statuses.length).toBeGreaterThan(0);
+
+        for (let i=1; i<statuses.length; i++) {
+            expect(statuses[i]?.trim()).toBe('Resolved');
+        }
     });
 });
