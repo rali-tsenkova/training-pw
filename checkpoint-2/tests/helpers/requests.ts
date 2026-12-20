@@ -20,5 +20,40 @@ export function uniqueTitle(prefix = 'Test request'): string {
  * - "Saved" means you SEE it: the success message, then the redirect to /citizen/requests.
  */
 export async function submitRequest(page: Page, title: string): Promise<void> {
-  throw new Error(`TODO: write submitRequest (asked to submit "${title}" on ${page.url()})`);
+  // Click on "New Request" button
+  await page.getByTestId('cs-app-header').getByTestId('cs-nav-new-request').click();
+  // Fill in firs step
+  await page.getByRole('textbox', { name: 'Request Title' }).fill(title);
+  await page.getByRole('textbox', { name: 'Description' }).click();
+  const description = "test ".repeat(11);
+  await page.getByRole('textbox', { name: 'Description' }).fill(description);
+  await page.getByTestId('cs-new-request-category').click();
+  await page.getByRole('option', { name: 'Waste Management' }).click();
+  await page.getByRole('radio', { name: 'High' }).check();
+  await page.getByTestId('cs-new-request-wizard-next').click();
+
+  // Fill in second step
+  await page.getByRole('textbox', { name: 'Street Address' }).click();
+  await page.getByRole('textbox', { name: 'Street Address' }).fill('Saharov 10');
+  await page.getByRole('textbox', { name: 'City' }).click();
+  await page.getByRole('textbox', { name: 'City' }).fill('Sofia');
+  await page.getByRole('textbox', { name: 'Postal Code' }).click();
+  await page.getByRole('textbox', { name: 'Postal Code' }).fill('1000');
+  await page.getByRole('textbox', { name: 'Location Description' }).click();
+  await page.getByRole('textbox', { name: 'Location Description' }).fill('test123456');
+  await page.getByTestId('cs-new-request-wizard-next').click();
+
+  // Fill in third step
+  await page.getByRole('textbox', { name: 'Email' }).click();
+  await page.getByRole('textbox', { name: 'Email' }).fill('citizen@example.com');
+  await page.getByRole('textbox', { name: 'Email' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Phone' }).fill('123456789');
+  await page.getByTestId('cs-new-request-wizard-next').click();
+
+  // Fill in fourth step
+  await page.getByRole('checkbox', { name: 'Agree to terms and conditions' }).check();
+  await page.getByTestId('cs-new-request-wizard-next').click();
+
+  // Fill in fifth step - Submit form
+  await page.getByTestId('cs-new-request-wizard-submit').click();
 }
